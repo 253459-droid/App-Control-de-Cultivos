@@ -1,8 +1,28 @@
 package com.upchiapas.kt_template.auth.presentation.viewmodels
 
-sealed interface AuthUiState {
-    object Idle : AuthUiState
-    object Cargando : AuthUiState
-    object Exito : AuthUiState
-    data class Error(val mensaje: String) : AuthUiState
-}
+data class LoginUiState(
+    val email: String = "",
+    val contrasena: String = "",
+    val isPasswordVisible: Boolean = false,
+    val emailError: String? = null,
+    val contrasenaError: String? = null,
+    val generalError: String? = null,
+    val isLoading: Boolean = false,
+    val isLoginSuccess: Boolean = false
+)
+
+data class RegisterUiState(
+    val nombre: String = "",
+    val email: String = "",
+    val contrasena: String = "",
+    val confirmarContrasena: String = "",
+    val isPasswordVisible: Boolean = false,
+    val isConfirmPasswordVisible: Boolean = false,
+    val nombreError: String? = null,
+    val emailError: String? = null,
+    val contrasenaError: String? = null,
+    val confirmarContrasenaError: String? = null,
+    val generalError: String? = null,
+    val isLoading: Boolean = false,
+    val isRegisterSuccess: Boolean = false
+)
