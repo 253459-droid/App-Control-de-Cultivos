@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.upchiapas.kt_template.core.navigation.AppNavigation
+import com.upchiapas.kt_template.core.navigation.AppRoutes
 import com.upchiapas.kt_template.ui.theme.Kt_templateTheme
 
 class MainActivity : ComponentActivity() {
@@ -15,8 +16,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         val appContainer = (application as KtApplication).container
-        val token = appContainer.sessionManager.fetchAuthToken()
-        val startDestination = if (token != null) "home" else "login"
+        val startDestination = if (appContainer.authRepository.hasActiveSession()) {
+            AppRoutes.HOME
+        } else {
+            AppRoutes.LOGIN
+        }
 
         setContent {
             Kt_templateTheme {
